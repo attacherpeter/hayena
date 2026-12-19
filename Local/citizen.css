@@ -1,0 +1,48 @@
+body:has(.citizen) nav a:first-child{color:inherit!important}
+body:has(.citizen) nav a:first-child:after{display:none}
+.citizen{max-width:1050px;min-height:74vh;padding:28px 0 70px;overflow-wrap:anywhere}
+.citizen.slim{max-width:730px}
+.citizen h1{font-size:clamp(29px,4vw,43px);line-height:1.45;margin:20px 0}
+.citizen h2{font-size:25px;margin:0;margin-inline-end:auto}
+.citizen h3,.citizen p{margin:0 0 12px}
+.citizen small{display:block;color:#506964;font-weight:550;text-align:start}
+.citizen .inline,.lineup{display:flex;align-items:center;gap:14px}
+.lineup{justify-content:space-between;flex-wrap:wrap}
+.welcome{background:var(--cream);border-radius:25px;margin:20px 0;padding:12px 5%;flex-wrap:nowrap}
+.welcome img{width:31%;max-height:245px;object-fit:contain}
+.welcome h1{margin:0}
+.welcome p{margin:5px 0 18px}
+.welcome a{border-radius:14px;min-height:47px;padding:11px 19px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stats button,.panel{background:white;border:1px solid var(--line);padding:19px 24px;border-radius:18px}
+.stats button{justify-content:start;gap:14px}
+.stats button:nth-child(2) svg{color:var(--accent)}
+.stats button:nth-child(3) svg{color:#168566}
+.stats button[aria-pressed=true]{background:#f1f8f5;border-color:#6f9b8e}
+.stats strong{font-size:26px;margin-inline-start:auto}
+.filters{margin:32px 0 16px}
+.filters input{max-width:320px}
+.filters select{max-width:190px}
+.panel{margin:14px 0;width:100%;text-align:start}
+a.panel:hover,button.panel:hover{border-color:#609682}
+.empty{text-align:center;padding:36px}
+.empty a,.empty button,.citizen [role=alert]{color:var(--accent)}
+.tag{background:#e0f3ed;border-radius:20px;padding:3px 13px;font-size:14px;font-weight:750}
+.citizen .desc{white-space:pre-wrap;margin:16px 0}
+.event{border-inline-start:2px solid #dbe7df;padding-inline-start:22px;position:relative;margin-top:15px}
+.event:before{content:'';position:absolute;inset-inline-start:-7px;top:8px;border-radius:50%;background:var(--accent);width:12px;height:12px}
+.citizen summary{cursor:pointer;font-weight:700;margin:10px 0}
+.editor{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.editor label{flex:1;min-width:0}
+.editor input,.editor textarea,.editor select{margin-top:5px}
+.editor .check{display:flex;gap:10px}
+.map{height:310px;border-radius:13px;isolation:isolate}
+.map a{display:inline}
+.previews{display:flex;gap:10px;flex-wrap:wrap}
+.previews img{width:95px;height:85px;border-radius:12px;object-fit:cover;margin-top:10px}
+@media(max-width:760px){
+.welcome{padding:23px 16px}.welcome img{width:32%}.welcome p{font-size:14px}
+.stats{gap:6px}.stats button{flex-direction:column;gap:3px;padding:12px 2px;font-size:13px}.stats strong{margin:auto}
+.filters input,.filters select{max-width:none}.panel{padding:16px}.citizen .inline,.lineup{gap:9px}
+.citizen small{font-size:12px}.citizen .eyebrow{font-size:13px}
+}

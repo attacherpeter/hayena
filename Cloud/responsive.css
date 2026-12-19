@@ -1,0 +1,219 @@
+/* Shared controls and navigation */
+:root{--muted:#506763;--mint:#e8f4ef;--border:#d8e1db;--coral:#bd3919;scroll-padding-block:12px}
+a,button,summary,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.62;transform:none}
+:is(input,textarea,select):not(.inputLine input):focus-visible,summary:focus-visible,.pickPhotos:focus-within{outline:3px solid #e07730;outline-offset:3px}
+input,textarea,select{min-width:0;min-height:46px;line-height:1.6}
+input[type=checkbox]{min-height:0}
+header{z-index:10}
+.top nav :is(a,button){min-height:44px;font-size:15px;white-space:nowrap}
+body .top #mainnav a:first-child:after{display:none}
+body .top #mainnav :is(a,button):not([aria-current]){color:var(--ink)!important}
+body .top #mainnav [aria-current],body .top #mainnav :is(a,button):hover{color:var(--accent)!important}
+.top #mainnav [aria-current]{box-shadow:inset 0 -3px var(--accent);border-radius:0}
+.top .tools>*{min-height:44px}
+.top .mobile{width:44px}
+.top .tools .account{white-space:nowrap}
+.advToggle,.dock{display:none}
+.staffSign{border-top:1px solid var(--line);margin-top:19px;padding-top:10px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:#44615b}
+.staffSign a{min-height:40px;font-size:14px}
+.authBox .inputLine button{width:40px;flex-shrink:0}
+.authBox .profileForm{margin-bottom:18px}
+.citizen .workspaceBar{margin-bottom:16px}
+.workspaceBar a,.workspaceBar button,.pager button,.directory>a{min-height:44px}
+.workspaceBar button{min-width:44px;border:1px solid var(--border);border-radius:50%}
+.workspaceBar .adminLink{background:var(--mint)}
+.citizen .welcome{margin-top:8px}
+.welcome>div{min-width:0;padding-block:16px}
+.welcome .primary{white-space:normal}
+.stats button svg{flex-shrink:0}
+.citizen .stats button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #6f9b8e}
+.admin .ticket .tag,.workshop .ticket .tag,.citizen .tag{white-space:nowrap}
+.citizen [data-status="Submitted"],.citizen [data-status="Assigned"]{background:#e4effe;color:#235887}
+.citizen [data-status="Under Review"],.citizen [data-status$="In Progress"]{background:#fff1d0;color:#79500d}
+.citizen [data-status="Rejected"]{background:#fce9e5;color:#91341b}
+.citizen [data-status="Closed"]{background:#edf0ee;color:#455652}
+.citizen .reportRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;align-items:center}
+.reportRow .tag,.reportRow small:last-child{justify-self:end}
+.reportRow bdi,.ticket>div:first-child,.noticeText>bdi{font-weight:800;font-size:17px}
+.reportRow small[dir=ltr],.noticeText small[dir=ltr]{justify-self:start;width:fit-content;max-width:100%;font-family:system-ui;font-size:13px;direction:ltr}
+.citizen .notice{justify-content:space-between;gap:16px;position:relative;align-items:center}
+.citizen .notice[data-unread=true]{border-inline-start:4px solid var(--accent);background:#fffaf5}
+.noticeText{min-width:0;flex:1}
+.noticeText>bdi{display:block;margin:6px 0}
+.noticeMeta,.flag,.refLine,.photoBox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flag,.newBadge{color:var(--coral);font-size:13px}
+.newBadge{position:absolute;inset-inline-end:20px;top:20px}
+.refLine{background:#f6f8f6;padding:5px 12px;margin-top:14px;border-radius:12px;justify-content:space-between;font-size:14px}
+.refLine bdi{font-family:system-ui;user-select:all}
+.refLine button{min-height:38px;color:#275f54}
+.citizen .reportInfo .inline{margin-bottom:8px}
+.citizen .reportInfo p,.citizen .desc{color:#354f4a}
+.citizen .history .event{padding:0 20px 20px;padding-inline-end:0;margin:0;border-color:#c8d9d2}
+.history h2{margin-block-end:20px}
+.history .event:before{width:10px;height:10px;border:2px solid white;box-shadow:0 0 0 1px #8ba99d;inset-inline-start:-8px;background:#578679}
+.history .event:last-child{border-color:transparent;padding-bottom:0}
+.history .event:last-child:before{background:var(--accent);box-shadow:0 0 0 2px #fac3ae}
+.history .event small{margin-bottom:4px}
+.citizen .rating select{flex:1;min-width:0}
+.citizen .rating button{white-space:nowrap;min-height:46px;flex-shrink:0}
+.citizen summary{padding:10px 0}
+.citizen .check{min-height:44px;cursor:pointer}
+.citizen .check input{flex-shrink:0;margin:0}
+.photoBox{margin:5px 0 0}
+.citizen .photoBox .pickPhotos{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex:1;margin:0;min-height:58px;border-radius:12px;border:1.5px dashed #709589;background:#f4faf7;color:#164c42;cursor:pointer}
+.pickPhotos input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.photoBox button{color:var(--coral);min-height:44px}
+.newIssue .locate{padding-top:18px;border-top:1px solid var(--line)}
+.newIssue .locate button{min-height:44px;color:#256458}
+.newIssue .locate h3{margin:0}
+.citizen .decision select,.citizen .repair textarea,.editor input,.editor textarea,.editor select{margin-top:6px}
+.citizen .decision .choices button{min-height:46px}
+.citizen .decision .choices button:last-child[aria-pressed=true]{color:#a52e11}
+.editor label:has(.fieldError) :is(input,select,textarea){border-color:#b73815}
+.citizen .fieldError{font-weight:650;margin-top:4px}
+.citizen .editor .photoBox{margin-top:-7px}
+.citizen .previews img{border:1px solid var(--line)}
+.citizen .empty a,.citizen .empty button{min-height:44px}
+.filters input[type=search]{padding-inline:15px}
+.citizen .filterActions button,.citizen .urgentToggle{min-height:44px}
+.directory .editor .inline button{min-width:92px;min-height:46px}
+@media(min-width:961px){
+ .top nav{gap:clamp(16px,2.5vw,38px)}
+ .top .account{max-width:132px}
+ .newIssue{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ .newIssue>*{grid-column:1/-1}
+ .newIssue>label:nth-child(-n+2){grid-column:auto}
+ .citizen.slim:has(.newIssue){max-width:870px}
+ .history .event small{display:inline-block;margin-inline-start:16px}
+ .history .event small:after{content:'';display:block}
+ .history .event .eventNote{display:block}
+ .admin .toolbar,.admin .extraFilters{gap:15px}
+ .ticket:hover{background:#f5faf6}
+}
+@media(max-width:960px){
+ .top nav.visible{display:flex;align-items:stretch;gap:2px;flex-direction:column;padding:10px 5% 18px;box-shadow:0 18px 24px #123b381c;border-bottom:1px solid var(--border)}
+ .top nav.visible :is(a,button){justify-content:flex-start;min-height:48px;padding:0 12px;border-radius:10px!important;box-shadow:none!important}
+ .top nav.visible [aria-current]{background:var(--cream)}
+ .top .tools{gap:8px}
+ .admin .toolbar,.workshop .toolbar{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:760px){
+ :root:has(.dock){scroll-padding-bottom:92px}
+ :is(input,textarea,select):not([type=checkbox]),.citizen .extraFilters select{font-size:16px}
+ .dock{position:sticky;z-index:20;bottom:0;inset-inline:0;background:white;box-shadow:0 -6px 20px #123b380a;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;border-top:1px solid #dae6df;padding:5px 3% calc(5px + env(safe-area-inset-bottom))}
+ .dock button{display:flex;flex-direction:column;gap:2px;min-height:54px;font-size:12px;line-height:1.5;color:#46635c}
+ .dock button[aria-current]{background:#fff1e8;color:#ad3516}
+ #root:has(.dock){display:flex;flex-direction:column;min-height:100dvh}
+ #root:has(.dock) main{flex:1;width:100%}
+ #root:has(.dock) main.wrap{width:91%}
+ #root:has(.dock) footer{padding-block:18px}
+ .dock{margin-top:auto}
+ .filters h2{grid-column:1;grid-row:1}
+ .citizen .filters select{grid-row:1;grid-column:2}
+ .dock button{min-width:0}
+ .citizen .workspaceBar .inline{min-width:0}
+ .citizen .deadline{font-size:14px}
+ .citizen .newIssue .map{max-height:45dvh}
+ .newIssue .locate{gap:5px}
+ .newIssue .locate h3{font-size:18px}
+ .newIssue .locate button{font-size:14px}
+ .newIssue .editor input{max-width:100%}
+ .workspaceBar .inline>:last-child{min-height:44px}
+ .directory fieldset{overflow-wrap:anywhere}
+ .toolbar select{max-width:100%}
+ .directory .feedback{position:static}
+ body:has(.dock) .top .mobile{display:none}
+ .top .tools .account{min-height:40px;max-width:106px;font-size:13px}
+ .authPage{align-items:start;min-height:calc(100dvh - 175px)}
+ .authBox{box-shadow:none;padding:22px 18px;border-radius:20px}
+ .staffSign{gap:8px 20px}
+ .authLayout{padding:24px 0 36px}
+ .heroInner{padding-block:26px}.hero img{max-height:245px;object-fit:contain}
+ .copy p{font-size:16px}
+ .actions button{flex:1;max-width:210px;min-height:50px;padding-inline:6px}
+ .actions svg{width:18px;flex-shrink:0}
+ .cards{gap:10px}.card:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
+ .steps{gap:17px}.steps article{display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+ .steps article b{grid-row:1/3;background:var(--cream);padding:6px 10px;border-radius:10px;align-self:start;font-size:16px}
+ .steps h3{margin:0;font-size:18px}.steps p{font-size:15px}
+ #how{padding-bottom:32px}
+ .citizen{padding:15px 0 34px}
+ .citizen .workspaceBar{margin-bottom:10px;gap:6px}
+ .workspaceBar .inline{gap:6px}
+ .workspaceBar .inline a{font-size:14px}
+ .workspaceBar .inline .tag{padding:3px 10px}
+ .citizen .workspaceBar:has(.adminLink) .eyebrow{display:none}
+ .workspaceBar:has(.adminLink) .inline{width:100%;justify-content:space-between}
+ .citizen .welcome{padding:20px 16px;gap:8px;border-radius:20px;margin-bottom:14px}
+ .welcome>div{padding:0;flex:1}
+ .citizen .welcome h1{font-size:clamp(22px,6.4vw,30px);margin:0}
+ .welcome p{margin:5px 0 12px;line-height:1.6}
+ .welcome .primary{font-size:15px;padding:10px 13px;gap:7px}
+ .welcome .primary svg{flex-shrink:0}
+ .citizen .welcome img{width:28%;max-width:140px}
+ .citizen .stats{gap:9px}
+ .citizen .stats button{font-size:13px;border-radius:14px}
+ .citizen .stats strong{font-size:21px}
+ .citizen .admin .stats button{gap:8px;padding:10px}
+ .citizen .admin .stats svg{width:18px}
+ .citizen .filters,.queueTitle{margin:22px 0 12px}
+ .citizen .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .filters input{grid-column:1/-1}
+ .filters select{grid-row:1;grid-column:2;font-size:14px}
+ .admin .toolbar,.workshop .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbar select,.citizen .extraFilters select{padding-inline:6px;font-size:15px}
+ .toolbar .searchBox{grid-column:1/-1}
+ .advToggle{display:flex;min-height:44px;margin:5px 0;font-size:14px;color:#275f54}
+ .extraFilters:not(.expanded){display:none}
+ .filterActions{margin:2px 0 12px}
+ .filterActions button{font-size:14px}
+ .ticket{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .ticket>div:first-child small,.reportRow small[dir=ltr],.noticeText small[dir=ltr]{font-size:12px}
+ .ticket .assigned{align-items:center;justify-content:space-between;font-size:13px;line-height:1.6}
+ .ticket .assigned small{font-size:12px}
+ .ticket>div:first-child,.reportRow bdi,.noticeText>bdi{font-size:16px}
+ .citizen .reportRow small{grid-column:1/-1;justify-self:start}
+ .citizen .reportRow{gap:5px 10px}
+ .citizen .tag{font-size:12px;padding:4px 9px}
+ .citizen .notice{padding:15px;gap:8px}
+ .noticeText small[dir=ltr]{font-size:11.5px}
+ .noticeMeta{padding-inline-end:35px;gap:7px}
+ .newBadge{font-size:12px;inset-inline-end:13px;top:17px}
+ .citizen.slim h1,.directory h1{font-size:26px;line-height:1.45;margin:12px 0 18px}
+ .citizen h2{font-size:21px}
+ .repair .primary,.decision .primary{width:100%}
+ .repairError{bottom:80px}
+ .refLine{padding:6px 10px;gap:0 9px;justify-content:space-between}
+ .refLine bdi{font-size:12px}
+ .refLine button{min-height:40px}
+ .citizen .inline label{min-width:0}
+ .citizen .editor,.citizen .decision,.citizen .repair{padding:16px}
+ .citizen .newIssue .inline input{padding-inline:7px}
+ .directory .stats button{gap:4px;font-size:12px}
+ .directory .record small{line-height:1.65}
+ .directory .record .tag{font-size:11px}
+}
+@media(max-width:380px){
+ .top .tools{gap:4px}.top .mobile{width:36px}
+ .top .brand{font-size:22px}.top .brand svg{width:26px}
+ .top .tools .account{padding-inline:9px;font-size:12px;max-width:88px}
+ :lang(en) .actions button{font-size:13px;gap:5px}
+ .welcome .primary{font-size:14px;padding-inline:9px}
+ .citizen .stats button{font-size:12px}
+ .admin .stats button svg{display:none}
+ .queueTitle h2{font-size:18px}
+ .queueTitle .urgentToggle{font-size:12px}
+ .citizen .workspaceBar .eyebrow{font-size:12px}
+ .filters select,.toolbar select{font-size:14px}
+ .citizen .filterActions button{font-size:12px}
+ .refLine bdi{font-size:11px}
+ .citizen .decision .choices button{font-size:14px}
+ .dock button{font-size:11px}
+}
+@media(hover:none){button:hover{transform:none}}
+@media print{.dock,.mobile,.tools{display:none!important}}
+.welcome h1 bdi{display:inline-block;vertical-align:bottom;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.welcome h1{min-width:0}
+@media(min-width:961px){.top #mainnav{gap:clamp(12px,2.2vw,34px)}.card{padding-inline:14px;gap:10px}}
+@media(max-width:760px){.dock button[aria-current]{font-weight:850}.citizen .rating button{min-width:76px}.refLine bdi{max-width:100%}.editor [type=number]{min-width:0}}

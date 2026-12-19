@@ -1,0 +1,54 @@
+[
+  {
+    "$match": {
+      "name": "Electrical Repairs",
+      "active": true
+    }
+  },
+  {
+    "$lookup": {
+      "from": "REPORTS",
+      "localField": "_id",
+      "foreignField": "teamId",
+      "as": "tasks",
+      "pipeline": [
+        {
+          "$match": {
+            "reportNumber": {
+              "$regex": "^DEMO-00[1-8]$"
+            },
+            "status": {
+              "$in": [
+                "Assigned",
+                "In Progress"
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "isEmergency": -1,
+            "createdAt": 1
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "reportNumber": 1,
+            "title": 1,
+            "status": 1,
+            "priority": 1,
+            "isEmergency": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "name": 1,
+      "tasks": 1
+    }
+  }
+]

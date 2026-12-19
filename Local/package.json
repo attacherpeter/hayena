@@ -1,0 +1,45 @@
+{
+  "name": "hayena",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native",
+    "build": "vite build --configLoader native",
+    "preview": "vite preview --configLoader native",
+    "start": "node local.cjs && node schema.cjs && node bootstrap.cjs && node server.cjs",
+    "test:e2e": "node test-e2e.cjs",
+    "test:layout": "node test-layout.cjs",
+    "db:audit": "node recovery.cjs audit",
+    "db:backup": "node recovery.cjs backup",
+    "db:verify": "node recovery.cjs verify",
+    "db:restore": "node recovery.cjs restore",
+    "test:schema": "node test-schema.cjs",
+    "test:load": "node test-load.cjs",
+    "test:firefox": "node test-firefox.cjs",
+    "test:acceptance": "node test-acceptance.cjs",
+    "test:transactions": "node test-transactions.cjs",
+    "test": "node test-schema.cjs && node test-transactions.cjs && node test-acceptance.cjs && node test-e2e.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cairo": "^5.3.1",
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.93.0",
+    "mongodb": "6.22.0",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "puppeteer-core": "24.40.0"
+  }
+}

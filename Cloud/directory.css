@@ -1,0 +1,21 @@
+.directory{max-width:880px}
+.directory .editor{max-width:660px;margin:24px auto}
+.directory .record{display:flex;text-align:start;width:100%;padding:16px 20px;border-radius:0;gap:14px;justify-content:space-between}
+.record span:first-child{flex:1;min-width:0}
+.record+.record{border-top:1px solid var(--line)}
+.record:hover{background:var(--cream);transform:none}
+.directory .off{background:#ffede5;color:#9b3b23}
+.directory .toolsDir,.directory .feedback{margin:22px 0}
+.toolsDir input{flex:1;min-width:120px}
+.directory fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
+.directory .check input{flex-shrink:0}
+.directory .feedback,.deadline{padding:10px 15px;border-radius:12px;background:var(--cream)}
+.directory .feedback{position:sticky;top:8px;z-index:2}
+.extraFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.extraFilters input,.extraFilters select{min-width:0;width:100%;font-size:15px}
+.editor .fieldError{display:block;color:#ae3413}
+.citizen .adminLink{padding:7px 14px;border-radius:12px;background:var(--cream)}
+.profileForm{display:grid;gap:9px;margin-bottom:14px}
+.profileForm input{margin-top:4px}
+.profileForm a{font-size:14px}
+@media(max-width:650px){.extraFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.extraFilters label:last-child{grid-column:1/-1}.extraFilters input{padding:7px 3px;font-size:13px}.directory .record{padding:12px 9px;gap:8px;font-size:13px}.directory .tag{font-size:11px;padding:4px 7px}.directory .stats button{font-size:12px}.filterActions{font-size:13px}}

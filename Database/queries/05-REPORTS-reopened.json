@@ -1,0 +1,55 @@
+[
+  {
+    "$match": {
+      "reportNumber": {
+        "$regex": "^DEMO-00[1-8]$"
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "STATUS_HISTORY",
+      "localField": "_id",
+      "foreignField": "reportId",
+      "as": "reopens",
+      "pipeline": [
+        {
+          "$match": {
+            "oldStatus": "Resolved",
+            "newStatus": "In Progress"
+          }
+        },
+        {
+          "$sort": {
+            "changedAt": -1
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "changedAt": 1,
+            "note": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "$match": {
+      "reopens.0": {
+        "$exists": true
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "reportNumber": 1,
+      "title": 1,
+      "status": 1,
+      "priority": 1,
+      "isEmergency": 1,
+      "reopens": 1
+    }
+  }
+]

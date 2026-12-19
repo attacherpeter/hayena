@@ -1,0 +1,150 @@
+{
+  "01-REPORTS-detail.json": [
+    {
+      "reportNumber": "DEMO-008",
+      "title": "Flickering streetlight",
+      "isEmergency": false,
+      "status": "In Progress",
+      "priority": "High",
+      "history": [
+        {
+          "oldStatus": null,
+          "newStatus": "Submitted",
+          "changedAt": "2026-12-12T18:27:33.068Z"
+        },
+        {
+          "oldStatus": "Submitted",
+          "newStatus": "Under Review",
+          "changedAt": "2026-12-12T20:27:33.068Z"
+        },
+        {
+          "oldStatus": "Under Review",
+          "newStatus": "Assigned",
+          "changedAt": "2026-12-13T00:27:33.068Z"
+        },
+        {
+          "oldStatus": "Assigned",
+          "newStatus": "In Progress",
+          "changedAt": "2026-12-13T08:27:33.068Z"
+        },
+        {
+          "oldStatus": "In Progress",
+          "newStatus": "Resolved",
+          "changedAt": "2026-12-14T18:27:33.068Z",
+          "note": "Replaced the lamp and tested it."
+        },
+        {
+          "oldStatus": "Resolved",
+          "newStatus": "In Progress",
+          "changedAt": "2026-12-16T06:27:33.068Z",
+          "note": "The lamp is flickering again."
+        }
+      ],
+      "owner": "Ahmed Samir",
+      "category": "Street Lighting",
+      "team": "Electrical Repairs",
+      "notificationCount": 8
+    }
+  ],
+  "02-USERS-my-reports.json": [
+    {
+      "fullName": "Ahmed Samir",
+      "reports": [
+        {
+          "reportNumber": "DEMO-001",
+          "title": "Water leaking near the square",
+          "isEmergency": true,
+          "status": "Submitted"
+        },
+        {
+          "reportNumber": "DEMO-008",
+          "title": "Flickering streetlight",
+          "isEmergency": false,
+          "status": "In Progress",
+          "priority": "High"
+        },
+        {
+          "reportNumber": "DEMO-006",
+          "title": "Overflowing recycling bin",
+          "isEmergency": false,
+          "status": "Closed",
+          "priority": "Low"
+        }
+      ]
+    }
+  ],
+  "03-TEAMS-open-tasks.json": [
+    {
+      "name": "Electrical Repairs",
+      "tasks": [
+        {
+          "reportNumber": "DEMO-008",
+          "title": "Flickering streetlight",
+          "isEmergency": false,
+          "status": "In Progress",
+          "priority": "High"
+        }
+      ]
+    }
+  ],
+  "04-REPORTS-counts.json": [
+    {
+      "count": 2,
+      "status": "In Progress"
+    },
+    {
+      "count": 1,
+      "status": "Assigned"
+    },
+    {
+      "count": 1,
+      "status": "Closed"
+    },
+    {
+      "count": 1,
+      "status": "Rejected"
+    },
+    {
+      "count": 1,
+      "status": "Resolved"
+    },
+    {
+      "count": 1,
+      "status": "Submitted"
+    },
+    {
+      "count": 1,
+      "status": "Under Review"
+    }
+  ],
+  "05-REPORTS-reopened.json": [
+    {
+      "reportNumber": "DEMO-008",
+      "title": "Flickering streetlight",
+      "isEmergency": false,
+      "status": "In Progress",
+      "priority": "High",
+      "reopens": [
+        {
+          "changedAt": "2026-12-16T06:27:33.068Z",
+          "note": "The lamp is flickering again."
+        }
+      ]
+    }
+  ],
+  "06-USERS-unread.json": [
+    {
+      "fullName": "Ahmed Samir",
+      "unread": [
+        {
+          "message": "DEMO-008 - Reopened - In Progress - Flickering streetlight",
+          "createdAt": "2026-12-16T06:27:33.068Z"
+        },
+        {
+          "message": "DEMO-006 - Closed - Overflowing recycling bin",
+          "createdAt": "2026-12-15T18:27:33.068Z"
+        }
+      ]
+    }
+  ]
+}

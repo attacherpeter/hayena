@@ -1,0 +1,14 @@
+.workshop .welcome img{max-height:212px}
+.workshop .ticket [data-status="Assigned"]{background:#e4effe;color:#235887}
+.workshop .ticket [data-status="In Progress"]{background:#fff1d0;color:#855310}
+.workshop .ticket .tag{font-size:13px}
+.workshop>.toolbar+select{margin-top:10px}
+.repair .primary,.repair label,.repair p,.repair .returnNote{display:flex;margin-top:16px}
+.repair label,.repair .returnNote{display:block}
+.repair .returnNote{padding:12px 18px;background:var(--cream);border-radius:12px}
+.repair .returnNote p{display:block;margin:6px 0;white-space:pre-wrap}
+.repair textarea,.repair input{margin-top:6px}
+.repair .primary:disabled{opacity:.55;cursor:default}
+.repair [role=alert]{color:var(--accent)}
+.repairError{position:sticky;bottom:12px;padding:10px;background:var(--cream);border-radius:10px}
+@media(max-width:760px){.workshop .welcome{padding:18px 12px}.workshop .welcome img{width:27%}.workshop .stats button{font-size:12px}.workshop .ticket .tag{padding:4px 8px;font-size:11px}.workshop .stats button[aria-pressed=true]{border-color:var(--ink)}}

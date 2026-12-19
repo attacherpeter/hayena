@@ -1,0 +1,18 @@
+{
+  "name": "neighborhood-issues-db",
+  "private": true,
+  "dependencies": {
+    "mongodb": "6.22.0"
+  },
+  "scripts": {
+    "db:start": "node local.cjs",
+    "db:stop": "node local.cjs",
+    "setup": "node schema.cjs",
+    "seed": "node seed.cjs",
+    "test": "node verify.cjs && node test-transactions.cjs",
+    "queries": "node queries.cjs",
+    "crud": "node crud.cjs",
+    "demo": "node demo.cjs"
+  },
+  "main": "transactions.cjs"
+}

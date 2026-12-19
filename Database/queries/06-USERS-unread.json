@@ -1,0 +1,43 @@
+[
+  {
+    "$match": {
+      "email": "citizen1@example.test",
+      "role": "Citizen",
+      "active": true
+    }
+  },
+  {
+    "$lookup": {
+      "from": "NOTIFICATIONS",
+      "localField": "_id",
+      "foreignField": "userId",
+      "as": "unread",
+      "pipeline": [
+        {
+          "$match": {
+            "read": false
+          }
+        },
+        {
+          "$sort": {
+            "createdAt": -1
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "message": 1,
+            "createdAt": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "fullName": 1,
+      "unread": 1
+    }
+  }
+]

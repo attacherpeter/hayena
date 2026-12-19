@@ -1,0 +1,37 @@
+
+> test
+> node verify.cjs && node test-transactions.cjs
+
+STATUS_HISTORY 3 indexes, 30 documents
+REPORTS 7 indexes, 8 documents
+NOTIFICATIONS 3 indexes, 36 documents
+USERS 3 indexes, 7 documents
+TEAMS 2 indexes, 3 documents
+CATEGORIES 2 indexes, 5 documents
+USERS created
+CATEGORIES created
+TEAMS created
+REPORTS created
+STATUS_HISTORY created
+NOTIFICATIONS created
+30 document checks passed plus 7 report updates and history lookup.
+Temporary test database removed.
+USERS created
+CATEGORIES created
+TEAMS created
+REPORTS created
+STATUS_HISTORY created
+NOTIFICATIONS created
+Submitted | history: 1 | alerts: 1
+Submitted | history: 1 | alerts: 1
+PASS rollback: duplicate key on final write undid report and history changes
+Under Review | history: 2 | alerts: 2
+PASS concurrent review: only one commit
+Assigned | history: 3 | alerts: 4
+In Progress | history: 4 | alerts: 5
+Resolved | history: 5 | alerts: 6
+In Progress | history: 6 | alerts: 8
+Resolved | history: 7 | alerts: 9
+Closed | history: 8 | alerts: 10
+PASS transitions, roles, rejection, evidence, ratings, reopening and expiry
+Scratch database removed

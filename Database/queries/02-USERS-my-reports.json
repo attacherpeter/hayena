@@ -1,0 +1,48 @@
+[
+  {
+    "$match": {
+      "email": "citizen1@example.test",
+      "active": true,
+      "role": "Citizen"
+    }
+  },
+  {
+    "$lookup": {
+      "from": "REPORTS",
+      "localField": "_id",
+      "foreignField": "citizenId",
+      "as": "reports",
+      "pipeline": [
+        {
+          "$match": {
+            "reportNumber": {
+              "$regex": "^DEMO-00[1-8]$"
+            }
+          }
+        },
+        {
+          "$sort": {
+            "createdAt": -1
+          }
+        },
+        {
+          "$project": {
+            "_id": 0,
+            "reportNumber": 1,
+            "title": 1,
+            "status": 1,
+            "priority": 1,
+            "isEmergency": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "fullName": 1,
+      "reports": 1
+    }
+  }
+]

@@ -1,0 +1,33 @@
+.authPage{background:var(--cream);min-height:calc(100dvh - 85px);display:grid;align-items:center}
+.authLayout{display:grid;grid-template-columns:minmax(390px,470px) 1fr;gap:7%;align-items:center;padding:38px 0 64px;max-width:1130px}
+.authBox{background:white;border:1px solid #e8e6da;border-radius:26px;box-shadow:0 12px 45px #5336150a;padding:28px 36px;overflow-wrap:anywhere}
+.authBox h1,:lang(en) .authBox h1{font-size:34px;line-height:1.45;margin:14px 0 4px}
+.authBox p{font-size:16px;text-align:inherit}
+.authBox .back{font-size:14px;color:#526863}
+.authBox form{margin-top:18px;gap:11px}
+.authBox .primary{margin-top:7px;min-height:50px;padding:11px}
+.authBox .primary:disabled{opacity:.6;cursor:wait}
+.inputLine{display:flex;align-items:center;border:1px solid #cbd5d0;border-radius:12px;gap:10px;padding:0 14px;color:#658079;margin-top:3px}
+.inputLine:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px #37856b16}
+.inputLine:has([aria-invalid=true]){border-color:var(--accent)}
+.inputLine input{padding:7px 0;border:0;min-width:0;outline:none;line-height:30px}
+.inputLine button{min-height:40px}
+.field small{font-weight:500;font-size:13px}
+.swap{margin-top:17px;text-align:center;font-size:15px}
+.swap a{color:var(--accent);font-weight:800}
+.authLayout aside{display:grid;justify-items:center;gap:32px}
+.authLayout aside img{width:100%;max-width:545px;filter:drop-shadow(0 18px 13px #59351420)}
+.authLayout aside div{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800}
+.authLayout aside svg{color:var(--accent)}
+.account{max-width:150px;white-space:nowrap}
+.account span{overflow:hidden;text-overflow:ellipsis}
+.account svg{flex-shrink:0}
+@media(max-width:1050px){.top nav{gap:14px}.top .tools{gap:14px}.top .dark{padding:9px 14px}}
+@media(max-width:960px){.top .mobile{display:flex}.top nav:not(.visible){display:none}.top nav.visible{display:grid;position:absolute;top:100%;left:0;right:0;background:white;padding:25px;z-index:2}.authLayout{gap:4%}.authLayout aside div{font-size:16px}}
+@media(max-width:800px){.authLayout{display:block;max-width:480px;padding:24px 0}.authLayout aside{display:none}.authBox{padding:22px}.authPage{min-height:calc(100dvh - 70px)}.top .tools{gap:10px}.top .account{max-width:118px;font-size:13px}.top .dark{padding:8px 11px}.authBox h1,:lang(en) .authBox h1{font-size:30px}.authBox input{font-size:16px}}
+@media(max-width:500px){.top .mine{display:none}.top .account svg{display:none}.top .tools{gap:8px}.top .account{max-width:100px;font-size:12px}.top .brand{font-size:24px}}
+@media(max-width:1280px){.card>svg{display:none}}
+.top .account{border-radius:13px}.top:has(.mine) nav:not(.visible) .navMine{display:none}.top nav.visible~.tools .mine{display:none}@media(min-width:961px){.top .mine{display:none!important}.top:has(.mine) nav:not(.visible) .navMine{display:flex}}
+.top .account[href="#login"]{max-width:none}
+@media(max-width:650px){.top .account[href="#login"] svg{display:none}}
+@media(max-width:365px){.top .account[href="#login"]{padding:7px 8px;font-size:11px}.top .tools{gap:6px}}
